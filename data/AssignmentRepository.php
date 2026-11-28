@@ -44,4 +44,15 @@ class AssignmentRepository
             }
         );
     }
+
+    public function markCompleted(int $index): bool
+    {
+        if (!isset($_SESSION[$this->sessionKey][$index])) {
+            return false;
+        }
+
+        $_SESSION[$this->sessionKey][$index]->markCompleted();
+
+        return true;
+    }
 }
