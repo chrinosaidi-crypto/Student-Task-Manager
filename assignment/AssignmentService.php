@@ -64,4 +64,9 @@ class AssignmentService
     {
         return $this->repository->getAll();
     }
+
+    public function markAssignmentCompleted(int $index): bool
+    {
+        return $this->repository->markCompleted($index);
+    }
 }

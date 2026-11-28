@@ -18,25 +18,47 @@ $taskListService = new TaskListService($repository);
 $message = '';
 $messageType = '';
 
-// Handle the Add Assignment form.
+// Handle form submissions.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $name = $_POST['assignmentName'] ?? '';
-        $course = $_POST['course'] ?? '';
-        $dueDate = $_POST['dueDate'] ?? '';
 
-        $assignmentService->addAssignment(
-            $name,
-            $course,
-            $dueDate
+    // Handle marking an assignment as completed.
+    if (($_POST['action'] ?? '') === 'markCompleted') {
+
+        $index = filter_var(
+            $_POST['assignmentIndex'] ?? null,
+            FILTER_VALIDATE_INT
         );
 
-        $message = 'Assignment successfully added!';
-        $messageType = 'success';
+        if ($index !== false && $index !== null && $index >= 0
+            && $assignmentService->markAssignmentCompleted($index)) {
+            $message = 'Assignment marked as completed!';
+            $messageType = 'success';
+        } else {
+            $message = 'Unable to find that assignment.';
+            $messageType = 'error';
+        }
 
-    } catch (InvalidArgumentException $error) {
-        $message = $error->getMessage();
-        $messageType = 'error';
+    } else {
+
+        // Handle adding a new assignment.
+        try {
+            $name = $_POST['assignmentName'] ?? '';
+            $course = $_POST['course'] ?? '';
+            $dueDate = $_POST['dueDate'] ?? '';
+
+            $assignmentService->addAssignment(
+                $name,
+                $course,
+                $dueDate
+            );
+
+            $message = 'Assignment successfully added!';
+            $messageType = 'success';
+
+        } catch (InvalidArgumentException $error) {
+            $message = $error->getMessage();
+            $messageType = 'error';
+        }
     }
 }
 
@@ -136,11 +158,12 @@ function escapeHTML(string $value): string
                             <th>Class</th>
                             <th>Due Date</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <?php foreach ($assignments as $assignment): ?>
+                        <?php foreach ($assignments as $index => $assignment): ?>
 
                             <tr>
                                 <td>
@@ -159,6 +182,30 @@ function escapeHTML(string $value): string
                                     <?= $assignment->isCompleted()
                                         ? 'Completed'
                                         : 'Incomplete' ?>
+                                </td>
+
+                                <td>
+                                    <?php if (!$assignment->isCompleted()): ?>
+                                        <form method="POST" action="index.php">
+                                            <input
+                                                type="hidden"
+                                                name="action"
+                                                value="markCompleted"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="assignmentIndex"
+                                                value="<?= (int) $index ?>"
+                                            >
+
+                                            <button type="submit">
+                                                Mark Complete
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        Completed
+                                    <?php endif; ?>
                                 </td>
                             </tr>
 
