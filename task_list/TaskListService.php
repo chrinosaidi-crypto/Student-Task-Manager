@@ -1,6 +1,12 @@
 
 <?php
 
+/**
+ * TaskListService retrieves assignments from the repository.
+ * It supports displaying all assignments, filtering by class,
+ * and retrieving incomplete assignments.
+ */
+
 require_once __DIR__ . '/../data/AssignmentRepository.php';
 
 class TaskListService
