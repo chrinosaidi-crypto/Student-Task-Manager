@@ -48,6 +48,8 @@ Student Task Manager is a web application developed for CS 2450 Software Enginee
 4. Click **Add Assignment**.
 5. Confirm that the success message and assignment appear in the table.
 6. Leave a required field empty and submit again to test the validation message.
+7. Click **Mark Complete** beside an incomplete assignment.
+8. Confirm that its status changes to **Completed**.
 
 ## Current Prototype Features
 
@@ -56,12 +58,13 @@ Student Task Manager is a web application developed for CS 2450 Software Enginee
 - Display saved assignments in a table.
 - Store assignments during the PHP session.
 - Display a clear error when required information is missing.
+- Mark assignments as completed through the web interface.
 
 ## Not Yet Implemented
 
-- Canvas calendar integration.
-- Marking assignments complete through the web interface.
+- Full Canvas calendar integration.
 - Filtering assignments by class through the web interface.
+- A separate view showing only incomplete assignments.
 
 ## Notes
 
